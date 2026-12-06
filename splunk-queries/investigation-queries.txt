@@ -1,0 +1,57 @@
+Airline Digital Fraud Investigation — Splunk searches
+Use All time. All data is simulated.
+
+1. Dataset validation
+I used this to check how many events, cases and accounts were in my dataset.
+index=airline_fraud
+| stats count AS total_events dc(case_id) AS total_cases dc(account_id) AS total_accounts
+
+2. Fraud investigation cases
+I used this to see how many events each case had.
+index=airline_fraud
+| stats count AS total_events BY case_id account_id
+
+3. Customer login activity
+I checked where customers logged in from, which devices they used and whether the logins worked.
+index=airline_fraud event_type=login
+| sort 0 _time
+| table _time case_id account_id home_city login_city device_id result
+
+4. Account changes and security activity
+I looked for email changes, password resets and MFA activity.
+index=airline_fraud (event_type=email_change OR event_type=password_reset OR event_type=mfa_challenge)
+| sort 0 _time
+| table _time case_id account_id event_type home_city login_city device_id result
+
+5. Mileage redemption activity
+I checked how many miles were used, who the passenger was and where they were flying.
+index=airline_fraud event_type=redemption
+| sort 0 _time
+| table _time case_id account_id home_city login_city device_id origin destination passenger_id miles balance_after result
+
+6. Customer verification and account review
+I checked the account history and whether the customer confirmed the activity.
+index=airline_fraud (event_type=customer_contact OR event_type=account_review OR event_type=passenger_profile_review)
+| sort 0 _time
+| table _time case_id account_id event_type device_id result details
+
+7. Case investigation timeline (change case ID to investigate another case)
+I used this to see everything that happened in one case in order.
+index=airline_fraud case_id="CASE-003"
+| sort 0 _time
+| table _time event_type home_city login_city device_id result origin destination passenger_id miles balance_after details
+
+8. Dashboard case filter (Classic dashboard token; not a standalone search)
+I used this token to connect my dashboard to the case dropdown. It only works in the dashboard.
+index=airline_fraud case_id="$case_filter$"
+| stats count AS total_events BY case_id account_id
+
+9. Fraud investigation summary (manual findings for the five simulated cases, not automated detection)
+I used this to show the decisions I made after reviewing the five cases. It does not detect fraud automatically.
+index=airline_fraud
+| stats count AS total_events BY case_id account_id
+| eval classification=case(case_id="CASE-001","Confirmed Fraud",case_id="CASE-003","Suspected Fraud",case_id IN ("CASE-002","CASE-004","CASE-005"),"False Positive",true(),"Unreviewed")
+| eval risk_level=case(case_id IN ("CASE-001","CASE-003"),"High",case_id IN ("CASE-002","CASE-004","CASE-005"),"Low",true(),"Unassessed")
+| eval miles_at_risk=case(case_id="CASE-001",85000,case_id="CASE-003",65000,case_id IN ("CASE-002","CASE-004","CASE-005"),0)
+| eval status=case(case_id="CASE-001","Remediation Recommended",case_id="CASE-003","Pending Verification",case_id IN ("CASE-002","CASE-004","CASE-005"),"Closed",true(),"Pending Review")
+| table case_id account_id classification risk_level miles_at_risk status

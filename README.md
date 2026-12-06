@@ -69,10 +69,13 @@ I built an interactive dashboard with seven panels:
 
 I added a Case ID dropdown that filters the six investigation panels. The summary panel remains independent so I can review all case outcomes at once.
 
-![Final fraud investigation summary](screenshots/09_Final_Color_Coded_Summary.png)
+### Final Fraud Investigation Summary
 
-![Filtered investigation timeline](screenshots/08_Dashboard_Filtered_Timeline.png)
+![Final fraud investigation summary](screeshotss/09_Final_Color_Coded_Summary.png)
 
+### Filtered Investigation Timeline
+
+![Filtered investigation timeline](screeshotss/08_Dashboard_Filtered_Timeline.png)
 ## Example SPL Search
 
 This search allowed me to reconstruct the events of a single case in chronological order.

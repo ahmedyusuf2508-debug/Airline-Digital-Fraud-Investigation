@@ -1,0 +1,37 @@
+timestamp,case_id,account_id,home_city,event_type,result,login_city,device_id,passenger_id,origin,destination,miles,balance_after,details
+2026-12-01T12:00:00:00Z,CASE-001,ACCT-1001,Atlanta,login,success,Atlanta,DEV-1A,,,,,120000,
+2026-12-01T12:10:00:00Z,CASE-001,ACCT-1001,Atlanta,account_review,success,Atlanta,DEV-1A,,,,,120000,Established device; account open over two years
+2026-12-02T13:00:00:00Z,CASE-001,ACCT-1001,Atlanta,redemption,success,Atlanta,DEV-1A,ACCT-1001,ATL,ORD,15000,120000,
+2026-12-03T08:00:00:00Z,CASE-001,ACCT-1001,Atlanta,login,failure,New York,DEV-1B,,,,,105000,
+2026-12-03T08:02:00:00Z,CASE-001,ACCT-1001,Atlanta,login,failure,New York,DEV-1B,,,,,105000,
+2026-12-03T08:05:00:00Z,CASE-001,ACCT-1001,Atlanta,login,success,New York,DEV-1B,,,,,105000,
+2026-12-03T08:08:00:00Z,CASE-001,ACCT-1001,Atlanta,email_change,success,New York,DEV-1B,,,,,105000,Contact email replaced
+2026-12-03T08:15:00:00Z,CASE-001,ACCT-1001,Atlanta,redemption,success,New York,DEV-1B,P-199,JFK,LOS,85000,20000,
+2026-12-03T10:00:00:00Z,CASE-001,ACCT-1001,Atlanta,customer_contact,success,Atlanta,DEV-1A,,,,,20000,Verified account owner denies email change and booking
+2026-12-01T12:00:00:00Z,CASE-002,ACCT-1002,Chicago,login,success,Chicago,DEV-2A,,,,,120000,
+2026-12-01T12:10:00:00Z,CASE-002,ACCT-1002,Chicago,account_review,success,Chicago,DEV-2A,,,,,120000,Established device; account open over two years
+2026-12-02T13:00:00:00Z,CASE-002,ACCT-1002,Chicago,redemption,success,Chicago,DEV-2A,ACCT-1002,ORD,BOS,15000,120000,
+2026-12-03T08:05:00:00Z,CASE-002,ACCT-1002,Chicago,login,success,Chicago,DEV-2A,,,,,105000,
+2026-12-03T08:15:00:00Z,CASE-002,ACCT-1002,Chicago,redemption,success,Chicago,DEV-2A,ACCT-1002,ORD,DEN,18000,87000,
+2026-12-01T12:00:00:00Z,CASE-003,ACCT-1003,Minneapolis,login,success,Minneapolis,DEV-3A,,,,,120000,
+2026-12-01T12:10:00:00Z,CASE-003,ACCT-1003,Minneapolis,account_review,success,Minneapolis,DEV-3A,,,,,120000,Established device; account open over two years
+2026-12-02T13:00:00:00Z,CASE-003,ACCT-1003,Minneapolis,redemption,success,Minneapolis,DEV-3A,ACCT-1003,MSP,ORD,15000,120000,
+2026-12-03T08:00:00:00Z,CASE-003,ACCT-1003,Minneapolis,login,failure,Miami,DEV-3B,,,,,105000,
+2026-12-03T08:02:00:00Z,CASE-003,ACCT-1003,Minneapolis,login,failure,Miami,DEV-3B,,,,,105000,
+2026-12-03T08:05:00:00Z,CASE-003,ACCT-1003,Minneapolis,login,success,Miami,DEV-3B,,,,,105000,
+2026-12-03T08:08:00:00Z,CASE-003,ACCT-1003,Minneapolis,password_reset,success,Miami,DEV-3B,,,,,105000,Password reset completed
+2026-12-03T08:15:00:00Z,CASE-003,ACCT-1003,Minneapolis,redemption,success,Miami,DEV-3B,P-399,MIA,LAX,65000,40000,
+2026-12-03T10:00:00:00Z,CASE-003,ACCT-1003,Minneapolis,customer_contact,pending,Minneapolis,DEV-3A,,,,,40000,Owner not yet reached
+2026-12-01T12:00:00:00Z,CASE-004,ACCT-1004,Denver,login,success,Denver,DEV-4A,,,,,120000,
+2026-12-01T12:10:00:00Z,CASE-004,ACCT-1004,Denver,account_review,success,Denver,DEV-4A,,,,,120000,Established device; account open over two years
+2026-12-02T13:00:00:00Z,CASE-004,ACCT-1004,Denver,redemption,success,Denver,DEV-4A,ACCT-1004,DEN,ORD,15000,120000,
+2026-12-03T08:05:00:00Z,CASE-004,ACCT-1004,Denver,login,success,Seattle,DEV-4A,,,,,105000,
+2026-12-03T08:08:00:00Z,CASE-004,ACCT-1004,Denver,mfa_challenge,success,Seattle,DEV-4A,,,,,105000,Existing authenticator approved
+2026-12-03T08:15:00:00Z,CASE-004,ACCT-1004,Denver,redemption,success,Seattle,DEV-4A,ACCT-1004,SEA,SFO,22000,83000,
+2026-12-03T10:00:00:00Z,CASE-004,ACCT-1004,Denver,customer_contact,success,Denver,DEV-4A,,,,,83000,Verified owner confirms travel and booking
+2026-12-01T12:00:00:00Z,CASE-005,ACCT-1005,Houston,login,success,Houston,DEV-5A,,,,,120000,
+2026-12-01T12:10:00:00Z,CASE-005,ACCT-1005,Houston,account_review,success,Houston,DEV-5A,,,,,120000,Established device; account open over two years
+2026-12-02T13:00:00:00Z,CASE-005,ACCT-1005,Houston,redemption,success,Houston,DEV-5A,ACCT-1005,IAH,ORD,15000,120000,
+2026-12-03T08:05:00:00Z,CASE-005,ACCT-1005,Houston,login,success,Houston,DEV-5A,,,,,105000,
+2026-12-03T08:08:00:00Z,CASE-005,ACCT-1005,Houston,passenger_profile_review,success,Houston,DEV-5A,,,,,105000,Passenger P-500 previously used on two bookings
+2026-12-03T08:15:00:00Z,CASE-005,ACCT-1005,Houston,redemption,success,Houston,DEV-5A,P-500,IAH,EWR,25000,80000,
